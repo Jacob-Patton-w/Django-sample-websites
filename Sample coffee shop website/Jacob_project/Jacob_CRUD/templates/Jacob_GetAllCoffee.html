@@ -1,0 +1,67 @@
+{% extends "Jacob_Crud_Base.html"%}
+{% block content%}
+<form method = "POST" action="/CRUD/GetAllCoffee">
+    {%csrf_token%}
+    <br>
+    <table border="1">
+        {{dat.as_table}}
+    </table>
+    <input type="reset" id="reset" onclick="alert('Reset Successful')";>
+    <input type="submit" value = "Submit" >
+</form>
+<h1>Found From Searching Details</h1><br>
+    {%for d in dc%}
+    Items found from Detail Code:
+    <p> {{d.s_code}}</p>
+    <p> {{d.s_name}}</p>
+    <p> {{d.s_price}}</p>
+    <p> {{d.s_type}} </p>
+    <p> {{d.s_category}}<p>
+        <p>
+<a href= "/CRUD/editD/{{ d.s_code }}">Edit {{d}}</a><br>
+<a href= "/CRUD/deleteD/{{ d.s_code }}">Delete {{d}}</a>
+        </p>
+    <br>
+    <br>
+    {%endfor%}
+    {%for d in dn%}
+    Items found from Detail Name: 
+    <p> {{d.s_code}}</p>
+    <p> {{d.s_name}}</p>
+    <p> {{d.s_price}}</p>
+    <p> {{d.s_type}} </p>
+    <p> {{d.s_category}}<p>
+        <p>
+<a href= "/CRUD/editD/{{ d.s_code }}">Edit {{d}}</a><br>
+<a href= "/CRUD/deleteD/{{ d.s_code }}">Delete {{d}}</a>
+        </p>
+    <br>
+    {%endfor%}
+<h1>Found From Searching Category</h1><br>
+    {%for c in cc%}
+    Items found from Category Code:
+        <p> {{c.s_category_code}}</p>
+        <p> {{c.s_category_name}}</p>
+        <p> {{c.s_category_info}}</p>
+        <p> {{c.s_vendor}} </p>
+        <p> {{c.s_date}}<p>
+            <p>
+    <a href= "/CRUD/editC/{{ c.s_category_code }}">Edit {{c}}</a><br>
+    <a href= "/CRUD/deleteC/{{ c.s_category_code }}">Delete {{c}}</a><br>
+            </p>
+            <br>
+    {%endfor%}
+    {%for c in cn%}
+    Items found from Category Name:
+    <p> {{c.s_category_code}}</p>
+        <p> {{c.s_category_name}}</p>
+        <p> {{c.s_category_info}}</p>
+        <p> {{c.s_vendor}} </p>
+        <p> {{c.s_date}}<p>
+            <p>
+    <a href= "/CRUD/editC/{{ c.s_category_code }}">Edit {{c}}</a><br>
+    <a href= "/CRUD/deleteC/{{ c.s_category_code }}">Delete {{c}}</a><br>
+            </p>
+            <br>
+    {%endfor%}
+{%endblock%}

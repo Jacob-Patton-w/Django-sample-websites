@@ -1,0 +1,37 @@
+{%extends 'Jacob_Crud_Base.html'%}
+{%block content%}
+<form method = "POST" action="/CRUD/ModelDeletion">
+    {%csrf_token%}
+    <br>
+    <table border="1">
+        {{dat.as_table}}
+    </table>
+    <input type="reset" id="reset" onclick="alert('Reset Successful')";>
+<input type="submit" value = "Submit" onclick ="arbitrary_alert()" >
+</form>
+<h1>Found From Searching Details</h1><br>
+    {%for d in dc%}
+    Items found from Detail Code:
+<a href= "/CRUD/deleteD/{{ d.s_code }}">Delete {{d}}</a>
+        </p>
+    <br>
+    <br>
+    {%endfor%}
+    {%for d in dn%}
+    Items found from Detail Name: 
+<a href= "/CRUD/deleteD/{{ d.s_code }}">Delete {{d}}</a>
+    <br>
+    {%endfor%}
+<h1 color = "tomato">Found From Searching Category</h1><br>
+    {%for c in cc%}
+    Items found from Category Code:
+    <a href= "/CRUD/deleteC/{{ c.s_category_code }}">Delete {{c}}</a>
+            <br>
+    {%endfor%}
+    {%for c in cn%}
+    Items found from Category Name:
+    <a href= "/CRUD/deleteC/{{ c.s_category_code }}">Delete {{c}}</a>
+            <br>
+    {%endfor%}
+
+{%endblock%}

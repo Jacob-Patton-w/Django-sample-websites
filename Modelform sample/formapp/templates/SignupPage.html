@@ -1,0 +1,19 @@
+{%extends 'BasePage.html'%}
+{%block content%}
+<h1 style = "color:blue">Coffee Shop Sign up Page</h1>
+<span>
+    <form action='{%url 'signupPage' %}' method= "POST">
+    {%csrf_token%}
+        <ol>
+            {{s_forms.as_ul}}
+            <table border=1>
+            {{n_forms.as_table}}
+            </table>
+        </ol>
+        <input type ="text" name="Information" value="entering it">
+        <input type="submit" value="SignUp">
+        </form>
+    </p>
+    </span>
+</span>
+{%endblock%}

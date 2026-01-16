@@ -1,0 +1,64 @@
+<!--Jacob Patton 991726430-->
+{%load static%}
+<!DOCTYPE html>
+<html>
+  <head>
+    
+<title>
+   Coffee Shop Ordering Form
+</title>
+<script src = "{%static 'javascript/coffee_java.js'%}">
+</script>
+<link rel="stylesheet"  href="{%static 'css/Coffee_shop_settings.css'%}">
+<style>
+  p {color: tomato;}
+</style>
+</head>
+<body>
+
+<h1 style="color:brown;font-size:50;text-align:center">Jacob's Coffee shop</h1>
+<br>
+<p style="font-family:'Courier New', Courier, monospace">Please Begin Your Coffee Shop Order.(* indicates a required field)</p>
+<!--there are 2 form types, get and post, get places all of the form information
+ in the URL and post sends the data through the network-->
+<br><br>
+<!--Action is used to run a script, we are not using it yet-->
+
+<form class = "form" action = "{%url 'frender'%}", method ='POST'>
+  {%csrf_token%}
+  <ol>
+  {{form1}}
+  <ol>
+  <table border=1>
+  {{form2.as_table}}
+  </table >
+  <div class = "credit_card_form">
+  <ul>
+  {{form3.as_ul}}
+  </ul>
+  <div>
+    <p>Please enter 7 in Binary</p>
+<input id="1000" type="checkbox" name="binary1" value="1000" onclick="check_bin()"> 
+<input id="0100" type="checkbox" name="binary2" value="0100" onclick="check_bin()"> 
+<input id="0010" type="checkbox" name="binary3" value="0010" onclick="check_bin()"> 
+<input id="0001" type="checkbox" name="binary4" value="0001" onclick="check_bin()"> 
+</div>
+<div class="display_form">
+  Do you accept the terms and conditions? <input id="terms_and_conditions" type="button" name="TOS" value="Yes" onclick="You_sure()">
+ </div>
+ </div>
+ <div class = "display_form" id="result">
+  {%autoescape off%}
+  {{pworderror.as_ul}}
+  {%endautoescape%}
+</div>
+ <input type="reset" id="reset" onclick="alert('Reset Successful')";>
+ <input type="submit" value = "Submit" onclick="Validate_PC()">
+</div>
+</form>
+</body>
+</html>
+<!--       _
+       .__(.)< (MEOW)
+        \___)   
+ ~~~~~~~~~~~~~~~~~~-->

@@ -1,0 +1,36 @@
+{% extends "Jacob_Crud_Base.html"%}
+{% block content%}
+<form method = "POST" action="/CRUD/ModelUpdating">
+    {%csrf_token%}
+    <br>
+    <table border="1">
+        {{dat.as_table}}
+    </table>
+    <input type="reset" id="reset" onclick="alert('Reset Successful')";>
+<input type="submit" value = "Submit" onclick = "arbitrary_alert()" >
+</form>
+<h1>Found From Searching Details</h1><br>
+    {%for d in dc%}
+    Items found from Detail Code:
+<a href= "/CRUD/editD/{{ d.s_code }}">Edit {{d}}</a>
+    <br>
+    <br>
+    {%endfor%}
+    {%for d in dn%}
+    Items found from Detail Name: 
+<a href= "/CRUD/editD/{{ d.s_code }}">Edit {{d}}</a>
+    <br>
+    {%endfor%}
+<h1>Found From Searching Category</h1><br>
+    {%for c in cc%}
+    Items found from Category Code:
+    <a href= "/CRUD/editC/{{ c.s_category_code }}">Edit {{c}}</a>
+            <br>
+    {%endfor%}
+    {%for c in cn%}
+    Items found from Category Name:
+    <p> {{c.s_category_code}}</p>
+    <a href= "/CRUD/editC/{{ c.s_category_code }}">Edit {{x}}</a>
+            <br>
+    {%endfor%}
+{%endblock%}

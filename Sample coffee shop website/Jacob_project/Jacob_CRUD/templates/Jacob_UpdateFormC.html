@@ -1,0 +1,17 @@
+{% extends "Jacob_Crud_Base.html"%}
+{% block content%}
+<script >
+    function other_arbitrary_alert(){
+        alert("update successful");
+    }
+</script>
+<h1> Updating {{obj}}...</h1>
+
+Form:
+<form method = "POST" action = "/CRUD/editC/{{obj.s_category_code}}">
+    {%csrf_token%}
+{{form}}
+<input type="reset" id="reset" onclick="alert('Reset Successful')";>
+<input type="submit" value = "Submit" onclick ="other_arbitrary_alert()">
+</form>
+{%endblock%}

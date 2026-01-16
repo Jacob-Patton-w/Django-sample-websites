@@ -1,0 +1,46 @@
+<html>
+<head>
+    <title> Calculate Grade </title>
+</head>
+<body>
+    {%autoescape on%}
+    <h1> Grade Calculation </h1>
+    <span> <h3>{{msg}} </h3></span> <br>
+    <span>
+        You got:
+        {% if marks >= 90 %}
+        A+
+        {%elif marks >= 80%}
+        A
+        {%elif marks >= 70%}
+        B
+        {%elif marks >= 60%}
+        C
+        {%elif marks >= 50%}
+        F
+        {%endif%}
+    </span>
+    <ul>
+        {%for grade in grades%}
+        <li> {{grade}} </li>
+        {%endfor%}
+    </ul>
+
+    <br><br>
+
+    first:{{html}}
+    <br>
+    second:{{html|safe}}
+    {%endautoescape%}
+    {%autoescape off%}
+    <br>
+    third:{{html}}
+    <br>
+    fourth:{%comment%}{{html}}{%endcomment%}
+    <br>
+    fifth:{{html |escape}}
+    {%endautoescape%}
+</body>
+</html>
+
+

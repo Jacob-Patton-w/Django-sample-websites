@@ -1,0 +1,30 @@
+{%load static%}
+<DOCTYPE html>
+    <html>
+    <header>
+        <title>
+            Coffee:
+        </title>
+        <link rel="stylesheet"  href="{%static 'css/style.css'%}">
+    </header>
+    <body>
+        
+        <img src = {%static 'images/coffee.jpeg'%}>
+        <br><a href = "/CRUD">Jacob Patton Base Page</a>
+        {% block content %}
+
+        Welcome to the base page:
+        <ul>
+        <li><a href = "/CRUD/DevInfo">Dev info</a></li>
+        <li><a href = "/CRUD/FindExpensive">Find Expensive</a></li>
+        <li><a href = "/CRUD/GetAllCoffee">Get All Coffee</a></li>
+        <li><a href = "/CRUD/GetAllInfo">Get all Info</a></li>
+        <li><a href = "/CRUD/ModelCreation">Model Creation</a></li>
+        <li><a href = "/CRUD/ModelUpdating">Model Updating</a></li>
+        <li><a href = "/CRUD/ModelDeletion">Model Deletion</a></li>
+        <li><a href = "/CRUD/login/">Login</a></li>
+        <li><a href = "/CRUD/LoginInfo/">Logout</a></li>
+        </ul>
+        {% endblock %}
+    </body>
+</html>

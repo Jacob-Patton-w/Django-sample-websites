@@ -1,0 +1,16 @@
+<!DOCTYPE html>
+<html><body>
+    <h1>Welcome to Jacob's Coffee shop, {{name}}</h1>
+    <p>You will love all of the various coffees we have to offer!</p>
+    <div> {% autoescape on %} <div>
+        <p>{{ variable1 }}</p>
+        <p> <span> {{ variable2|safe }} </span>
+        {% endautoescape %}
+        {% autoescape off %}
+        </p> </div>
+        <span>{{ variable3 }}</span>
+        <span>{{ variable4|escape }}</span>
+        {% endautoescape %}
+        <span>{{ variable5 }}</span></div>
+
+</body></html>

@@ -1,0 +1,27 @@
+{% extends "Jacob_Crud_Base.html"%}
+{% block content%}
+<form method = "POST" action = "/CRUD/FindExpensive">
+{%csrf_token%}
+    {{exp_form}}
+    <input type="reset" id="reset" onclick="alert('Reset Successful')";>
+    <input type="submit" value = "Submit" onclick ="arbitrary_alert()">
+</form>
+<ol>
+{%for cat in exp_arr%}
+<li>
+    <br>Item Details:
+    <ul>
+    <li> Code: {{cat.s_code}}</li>
+    <li> Name: {{cat.s_name}}</li>
+    <li> Price {{cat.s_price}}</li>
+    <li> Type: {{cat.s_type}} </li>
+    <li> Category: {{cat.s_category}}</li>
+        <li>
+<a href= "/CRUD/editD/{{ cat.s_code }}">Edit {{cat}}</a><br>
+<a href= "/CRUD/deleteD/{{ cat.s_code }}">Delete {{cat}}</a>
+        </li>
+    </ol>
+</li>
+{%endfor%}
+    </tbody>
+{%endblock%}

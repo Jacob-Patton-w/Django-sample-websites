@@ -1,0 +1,55 @@
+{% extends "Jacob_Crud_Base.html"%}
+{% block content%}
+<table>
+    <thead>
+        <tr> 
+            <th>Category Code</th>
+            <th>Category Name</th>
+            <th>Category Info</th>
+            <th>Category Vendor</th>
+            <th>Category Date</th>
+        </tr>
+        </thead>
+            <tbody>
+    {%for cat in Category%}
+    <tr>
+        <td> {{cat.s_category_code}}</td>
+        <td> {{cat.s_category_name}}</td>
+        <td> {{cat.s_category_info}}</td>
+        <td> {{cat.s_vendor}} </td>
+        <td> {{cat.s_date}}<td>
+            <td>
+    <a href= "/CRUD/editC/{{ cat.s_category_code }}">Edit {{cat}}</a><br>
+    <a href= "/CRUD/deleteC/{{ cat.s_category_code }}">Delete {{cat}}</a>
+            </td>
+        </tr>
+    {%endfor%}
+        </tbody>
+    </table>
+    <table>
+        <thead>
+            <tr>
+                <th>Detail Code</th>
+                <th>Detail Name</th>
+                <th>Detail Price</th>
+                <th>Detail Type</th>
+                <th>Detail Category</th>
+            </tr>
+        </thead>
+        <tbody>
+    {%for det in Detail%}
+    <tr>
+        <td> {{det.s_code}}</td>
+        <td> {{det.s_name}}</td>
+        <td> {{det.s_price}}</td>
+        <td> {{det.s_type}} </td>
+        <td> {{det.s_category}}<td>
+            <td>
+    <a href= "/CRUD/editD/{{ det.s_code }}">Edit {{det}}</a><br>
+    <a href= "/CRUD/deleteD/{{ det.s_code }}">Delete {{det}}</a>
+            </td>
+        </tr>
+    {%endfor%}
+        </tbody>
+    </table>
+{%endblock%}
